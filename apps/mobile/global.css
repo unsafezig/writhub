@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* RGB channels so tailwind.config.ts can add alpha; lib/theme.ts mirrors them as hex. Writhub: manuscript paper and
+   blue-black ink, with the editor's blue pencil as the one accent. */
+@layer base {
+  :root {
+    --background: 246 243 236;
+    --foreground: 27 31 42;
+    --card: 255 253 248;
+    --card-foreground: 27 31 42;
+    --primary: 31 78 140;
+    --primary-foreground: 255 255 255;
+    --secondary: 233 230 222;
+    --secondary-foreground: 27 31 42;
+    --muted: 233 230 222;
+    --muted-foreground: 90 94 105;
+    --destructive: 179 38 30;
+    --destructive-foreground: 255 255 255;
+    --border: 222 219 211;
+    --input: 233 230 222;
+  }
+
+  .dark:root {
+    --background: 19 21 27;
+    --foreground: 236 232 223;
+    --card: 28 31 39;
+    --card-foreground: 236 232 223;
+    --primary: 143 180 232;
+    --primary-foreground: 14 20 32;
+    --secondary: 39 42 51;
+    --secondary-foreground: 236 232 223;
+    --muted: 39 42 51;
+    --muted-foreground: 164 168 179;
+    --destructive: 255 107 94;
+    --destructive-foreground: 20 6 10;
+    --border: 46 49 58;
+    --input: 39 42 51;
+  }
+}
+
+/* react-native-web lets Text flex-shrink (native Yoga does not), so a one-line
+   tab label in the fixed-height tab item gets squeezed and clips its glyphs. */
+[role="tablist"] [role="tab"] > div[dir] {
+  flex-shrink: 0;
+}

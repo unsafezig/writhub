@@ -1,0 +1,35 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "Writhub: Books for Authors",
+        "subtitle": "Connect with verified publishe",
+        "description": "Writhub is where authors and publishers meet.\n\nBuild your author profile, share your book material, and send requests to publishers who have been verified, so you know who is on the other side of the conversation.\n\nKeep every conversation in one place. Requests, replies, and message threads live in your inbox, with notifications to let you know when something changes.\n\nFor authors: create a profile, add your books, edit your material, and let publishers read your work in a clean reader.\n\nFor publishers: apply for verification, browse listings in Discover, and respond to author requests.\n\nYour privacy matters. Review how your information is handled right inside the account tab.\n\nBring your manuscript to the right people with Writhub.",
+        "keywords": [
+          "manuscript",
+          "publishing",
+          "writer",
+          "novel",
+          "submit",
+          "literary",
+          "agent",
+          "reader",
+          "ebook",
+          "pitch",
+          "writing"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "Writhub: Books for Authors",
+        "shortDescription": "Share your book and connect with verified publishers.",
+        "fullDescription": "Writhub helps authors get their books in front of publishers who have been verified.\n\nStart by creating an author profile. Add your books, upload your material, and edit details whenever you like. Publishers can open your work in a built-in reader that is comfortable for long text.\n\nDiscover is the place to browse listings and find the right match. When you find one, send a request and follow its progress. Each request has its own message thread, so replies stay organized, and the inbox collects everything that needs your attention. Notifications let you know when a publisher responds.\n\nPublishers can apply for verification through the app. A review step confirms who they are, which gives authors more confidence before sharing a manuscript.\n\nFor authors:\n- Build a profile that presents you and your books\n- Add and edit book details and material\n- Send requests to publishers\n- Chat with them in dedicated threads\n\nFor publishers:\n- Apply for verification\n- Browse listings and read submitted work\n- Respond to requests from writers\n\nPrivacy information is available in the account section, so you can see how data is handled.\n\nWhether you are preparing a first novel or placing your next title, this platform gives you a direct, organized path to the people who publish books."
+      }
+    }
+  }
+}

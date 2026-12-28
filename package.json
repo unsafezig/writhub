@@ -1,0 +1,22 @@
+{
+  "name": "writhub",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Writhub monorepo (Lovable-free): web, companion API server, mobile app, shared API package.",
+  "type": "module",
+  "workspaces": [
+    "apps/web",
+    "apps/companion",
+    "packages/shared-api"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev:web": "npm run dev -w @writhub/web",
+    "build:web": "npm run build -w @writhub/web",
+    "build:companion": "npm run build -w @writhub/companion",
+    "typecheck": "npm run typecheck -w @writhub/web -w @writhub/companion -w @writhub/shared-api --if-present",
+    "test": "npm run test -w @writhub/web -w @writhub/companion --if-present"
+  }
+}

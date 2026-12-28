@@ -1,0 +1,24 @@
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /auth
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+Disallow: /auth
+
+User-agent: Twitterbot
+Allow: /
+Disallow: /api/
+Disallow: /auth
+
+User-agent: facebookexternalhit
+Allow: /
+Disallow: /api/
+Disallow: /auth
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /auth
