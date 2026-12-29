@@ -17,6 +17,8 @@ import { Route as ForAuthorsRouteImport } from './routes/for-authors'
 import { Route as ForPublishersRouteImport } from './routes/for-publishers'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as PublisherApplicationRouteImport } from './routes/publisher-application'
+import { Route as WritRouteImport } from './routes/writ'
+import { Route as WriterdeckRouteImport } from './routes/writerdeck'
 import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
 import { Route as ApiPublicBooksRouteImport } from './routes/api/public/books'
 import { Route as ApiPublicDiscoverRouteImport } from './routes/api/public/discover'
@@ -74,6 +76,16 @@ const HowItWorksRoute = HowItWorksRouteImport.update({
 const PublisherApplicationRoute = PublisherApplicationRouteImport.update({
   id: '/publisher-application',
   path: '/publisher-application',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WritRoute = WritRouteImport.update({
+  id: '/writ',
+  path: '/writ',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WriterdeckRoute = WriterdeckRouteImport.update({
+  id: '/writerdeck',
+  path: '/writerdeck',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicAccountRoute = ApiPublicAccountRouteImport.update({
@@ -179,6 +191,8 @@ export interface FileRoutesByFullPath {
   '/for-publishers': typeof ForPublishersRoute
   '/how-it-works': typeof HowItWorksRoute
   '/publisher-application': typeof PublisherApplicationRoute
+  '/writ': typeof WritRoute
+  '/writerdeck': typeof WriterdeckRoute
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/books': typeof ApiPublicBooksRouteWithChildren
   '/api/public/discover': typeof ApiPublicDiscoverRouteWithChildren
@@ -207,6 +221,8 @@ export interface FileRoutesByTo {
   '/for-publishers': typeof ForPublishersRoute
   '/how-it-works': typeof HowItWorksRoute
   '/publisher-application': typeof PublisherApplicationRoute
+  '/writ': typeof WritRoute
+  '/writerdeck': typeof WriterdeckRoute
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/books': typeof ApiPublicBooksRouteWithChildren
   '/api/public/discover': typeof ApiPublicDiscoverRouteWithChildren
@@ -236,6 +252,8 @@ export interface FileRoutesById {
   '/for-publishers': typeof ForPublishersRoute
   '/how-it-works': typeof HowItWorksRoute
   '/publisher-application': typeof PublisherApplicationRoute
+  '/writ': typeof WritRoute
+  '/writerdeck': typeof WriterdeckRoute
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/books': typeof ApiPublicBooksRouteWithChildren
   '/api/public/discover': typeof ApiPublicDiscoverRouteWithChildren
@@ -266,6 +284,8 @@ export interface FileRouteTypes {
     | '/for-publishers'
     | '/how-it-works'
     | '/publisher-application'
+    | '/writ'
+    | '/writerdeck'
     | '/api/public/account'
     | '/api/public/books'
     | '/api/public/discover'
@@ -294,6 +314,8 @@ export interface FileRouteTypes {
     | '/for-publishers'
     | '/how-it-works'
     | '/publisher-application'
+    | '/writ'
+    | '/writerdeck'
     | '/api/public/account'
     | '/api/public/books'
     | '/api/public/discover'
@@ -322,6 +344,8 @@ export interface FileRouteTypes {
     | '/for-publishers'
     | '/how-it-works'
     | '/publisher-application'
+    | '/writ'
+    | '/writerdeck'
     | '/api/public/account'
     | '/api/public/books'
     | '/api/public/discover'
@@ -351,6 +375,8 @@ export interface RootRouteChildren {
   ForPublishersRoute: typeof ForPublishersRoute
   HowItWorksRoute: typeof HowItWorksRoute
   PublisherApplicationRoute: typeof PublisherApplicationRoute
+  WritRoute: typeof WritRoute
+  WriterdeckRoute: typeof WriterdeckRoute
   ApiPublicAccountRoute: typeof ApiPublicAccountRoute
   ApiPublicBooksRoute: typeof ApiPublicBooksRouteWithChildren
   ApiPublicDiscoverRoute: typeof ApiPublicDiscoverRouteWithChildren
@@ -423,6 +449,20 @@ declare module '@tanstack/react-router' {
       path: '/publisher-application'
       fullPath: '/publisher-application'
       preLoaderRoute: typeof PublisherApplicationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/writ': {
+      id: '/writ'
+      path: '/writ'
+      fullPath: '/writ'
+      preLoaderRoute: typeof WritRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/writerdeck': {
+      id: '/writerdeck'
+      path: '/writerdeck'
+      fullPath: '/writerdeck'
+      preLoaderRoute: typeof WriterdeckRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/account': {
@@ -608,6 +648,8 @@ const rootRouteChildren: RootRouteChildren = {
   ForPublishersRoute: ForPublishersRoute,
   HowItWorksRoute: HowItWorksRoute,
   PublisherApplicationRoute: PublisherApplicationRoute,
+  WritRoute: WritRoute,
+  WriterdeckRoute: WriterdeckRoute,
   ApiPublicAccountRoute: ApiPublicAccountRoute,
   ApiPublicBooksRoute: ApiPublicBooksRouteWithChildren,
   ApiPublicDiscoverRoute: ApiPublicDiscoverRouteWithChildren,

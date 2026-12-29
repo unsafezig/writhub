@@ -4,6 +4,8 @@ export const PUBLIC_PAGES = [
   { to: "/for-authors", label: "For Authors" },
   { to: "/for-publishers", label: "For Publishers" },
   { to: "/how-it-works", label: "How It Works" },
+  { to: "/writerdeck", label: "WriterDeck" },
+  { to: "/writ", label: "Writ" },
   { to: "/about", label: "About" },
 ] as const;
 
