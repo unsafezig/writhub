@@ -29,16 +29,20 @@ function createSupabaseFetch(supabaseKey: string): typeof fetch {
   };
 }
 
+function cleanEnvValue(value: string | undefined): string | undefined {
+  return value?.trim().replace(/^["']|["']$/g, '');
+}
+
 function createSupabaseAdminClient() {
-  const SUPABASE_URL = process.env['SUPABASE_URL'];
-  const SUPABASE_SERVICE_ROLE_KEY = process.env['SUPABASE_SERVICE_ROLE_KEY'];
+  const SUPABASE_URL = cleanEnvValue(process.env['SUPABASE_URL']);
+  const SUPABASE_SERVICE_ROLE_KEY = cleanEnvValue(process.env['SUPABASE_SERVICE_ROLE_KEY']);
 
   if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
     const missing = [
       ...(!SUPABASE_URL ? ['SUPABASE_URL'] : []),
       ...(!SUPABASE_SERVICE_ROLE_KEY ? ['SUPABASE_SERVICE_ROLE_KEY'] : []),
     ];
-    const message = `Missing Supabase environment variable(s): ${missing.join(', ')}. Set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY (see .env.example).`;
+    const message = `Missing Supabase environment variable(s): ${missing.join(', ')}. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (see .env.example).`;
     console.error(`[Supabase] ${message}`);
     throw new Error(message);
   }
