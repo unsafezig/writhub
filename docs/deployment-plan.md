@@ -4,7 +4,10 @@ Päätökset (28.12.2026): frontend GitHub Pagesissa (katselin.fi), API
 Fly.io:ssa, tietokanta ja auth Supabase-hostattuna. Nykytilanne: julkiset
 sivut toimivat Pagesissa; kirjautuminen toimii selaimesta suoraan Supabase
 Authiin. Puuttuva pala on datakerros: web-client kutsuu `/api/public/*`
-suhteellisesti ja companion ei ole vielä deployattuna.
+suhteellisesti ja companion ei ole vielä deployattuna. Siihen asti
+kirjautumisreitti (`/auth`) näyttää tarkoituksella "Accounts are opening
+soon" -näkymän (`ACCOUNTS_COMING_SOON` lippu, `apps/web/src/routes/auth.tsx`);
+lomake palaa kun lippu asetetaan `false`:ksi vaiheen A deployauksen jälkeen.
 
 ## Vaihe A — Companion Fly.ioon (api.katselin.fi)
 

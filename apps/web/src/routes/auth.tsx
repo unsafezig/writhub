@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { X } from "lucide-react";
 import { useEffect, useId, useState, type FormEvent } from "react";
 
 import { Wordmark } from "@/components/site/SiteLayout";
@@ -10,6 +11,10 @@ import { supabase } from "@writhub/shared-api/integrations/supabase/client";
 import { pageMeta } from "@/lib/site";
 
 type Search = { mode?: "signup"; as?: "author" | "publisher" };
+
+// Accounts stay closed until the companion API is deployed (see
+// docs/deployment-plan.md). Flip to false to bring the form below back.
+const ACCOUNTS_COMING_SOON = true;
 
 export const Route = createFileRoute("/auth")({
   validateSearch: (s: Record<string, unknown>): Search => {
@@ -45,6 +50,7 @@ function AuthPage() {
 
   // Signed-in people go straight to their workspace; publisher applicants to the application.
   useEffect(() => {
+    if (ACCOUNTS_COMING_SOON) return;
     if (!ready || !session) return;
     void navigate({ to: publisher ? "/publisher-application" : "/desk", replace: true });
   }, [ready, session, publisher, navigate]);
@@ -76,6 +82,44 @@ function AuthPage() {
       ? "First create your Writhub account. Next you send your organization's details, and a Writhub administrator reviews them before publisher access opens."
       : "Create your account to add your books. Everything stays private until you decide otherwise."
     : "Welcome back.";
+
+  if (ACCOUNTS_COMING_SOON) {
+    return (
+      <div className="flex min-h-screen flex-col bg-background">
+        <header className="mx-auto flex h-16 w-full max-w-6xl items-center px-5 sm:px-8">
+          <Wordmark />
+        </header>
+        <main className="flex flex-1 items-center justify-center px-5 py-10">
+          <div className="w-full max-w-md text-center">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border-2 border-border text-muted-foreground">
+              <X className="h-7 w-7" aria-hidden="true" />
+            </div>
+            <h1 className="mt-6 font-serif text-4xl font-medium leading-tight tracking-tight">
+              Accounts are opening soon
+            </h1>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              Sign-in and sign-up are not open yet — we're finishing the service backend first.
+              This is where your account will be created when Writhub opens. Meanwhile, meet the
+              tools writers are already building with:
+            </p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Button asChild>
+                <Link to="/writerdeck">Meet WriterDeck</Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link to="/writ">Meet Writ</Link>
+              </Button>
+            </div>
+            <p className="mt-6 text-sm text-muted-foreground">
+              <Link to="/" className="font-medium text-primary underline-offset-4 hover:underline">
+                Back to the front page
+              </Link>
+            </p>
+          </div>
+        </main>
+      </div>
+    );
+  }
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
