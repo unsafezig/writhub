@@ -33,6 +33,8 @@ jobs:
           # they live in repo Settings > Secrets and variables > Actions > Variables.
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          # Companion API on Fly.io (empty = same origin, dev only).
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
       - name: SPA fallback for GitHub Pages
         # Static hosting has no rewrite rules: unknown paths must serve the shell.
         run: cp apps/web/dist/client/index.html apps/web/dist/client/404.html

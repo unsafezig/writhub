@@ -26,10 +26,11 @@ wrappers over `@writhub/shared-api/endpoints/*`. **Edit API behavior only in
 - **Web → GitHub Pages.** The web app builds as a static SPA
   (`.github/workflows/pages.yml` publishes `apps/web/dist/client`).
   GitHub Pages cannot run SSR or `/api/public/*` server routes — those need a
-  runtime host.   Build `apps/companion` (`npm run build:companion`, then
-  `npm start -w @writhub/companion` on any Node host) to serve the API; the phone app points at that base URL via
-  `EXPO_PUBLIC_API_URL`. The web workspace calls the API over HTTP too, so a
-  deployed companion (or an equivalent host) is required for full function.
+  runtime host: the companion API deploys to **Fly.io** as `api.katselin.fi`
+  (`Dockerfile.api` + `fly.toml` at the repo root; `fly deploy` from here).
+  The web workspace targets it via `VITE_API_BASE_URL`, the phone app via
+  `EXPO_PUBLIC_API_URL`. Full deployment steps, costs and scaling triggers
+  (Fly + Supabase) are in [docs/deployment-plan.md](docs/deployment-plan.md).
 
 ## Development
 

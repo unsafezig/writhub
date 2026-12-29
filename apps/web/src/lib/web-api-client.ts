@@ -5,6 +5,10 @@ import { supabase } from "@writhub/shared-api/integrations/supabase/client";
 // Matches apps/mobile/lib/lovable-api-version.ts: the web workspace speaks the phone's current contract.
 const API_VERSION = "1";
 
+// API base URL: empty in development (same origin), https://api.katselin.fi in
+// production (the companion server on Fly.io; GitHub Pages cannot serve /api/*).
+const API_BASE_URL = (import.meta.env["VITE_API_BASE_URL"] ?? "").replace(/\/+$/, "");
+
 export class ApiError extends Error {
   readonly status: number;
   readonly body: unknown;
@@ -28,7 +32,7 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
     headers.set("Content-Type", "application/json");
     init.body = JSON.stringify(body);
   }
-  const response = await fetch(path, init);
+  const response = await fetch(API_BASE_URL + path, init);
   const text = await response.text();
   let parsed: unknown = null;
   if (text) {

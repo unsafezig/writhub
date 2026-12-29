@@ -1,0 +1,11 @@
+.git
+node_modules
+**/node_modules
+**/dist
+**/.tanstack
+**/.output
+apps/mobile
+.env
+.env.*
+!.env.example
+coverage
